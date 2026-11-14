@@ -1,0 +1,33 @@
+[System]
+Name='water_mixer'
+Type='mamdani'
+Version=2.0
+NumInputs=1
+NumOutputs=1
+NumRules=3
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Water_temperature'
+Range=[10 50]
+NumMFs=3
+MF1='Cold':'trimf',[10 10 25]
+MF2='Normal':'trimf',[20 30 40]
+MF3='Hot':'trimf',[35 50 50]
+
+[Output1]
+Name='Angle_of_rotation'
+Range=[-90 90]
+NumMFs=3
+MF1='Decrease':'trimf',[-90 -90 0]
+MF2='Zero':'trimf',[-45 0 45]
+MF3='Increase':'trimf',[0 90 90]
+
+[Rules]
+1, 3 (1) : 1
+2, 2 (1) : 1
+3, 1 (1) : 1
