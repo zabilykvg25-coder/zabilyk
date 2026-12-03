@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Облік основних засобів{% endblock %}
+
+{% block content %}
+<div class="article-block p-4">
+    <h1 class="mb-3">Інформаційна система: Облік основних засобів (Варіант 9)</h1>
+    <a href="/admin/" class="btn btn-primary mb-4" target="_blank">Перейти в панель адміністратора</a>
+
+    <h2 class="mb-3">Категорії основних засобів:</h2>
+    <ul class="list-group">
+        {% if categories %}
+            {% for cat in categories %}
+                <li class="list-group-item"><strong>{{ cat.name }}</strong> – {{ cat.description }}</li>
+            {% endfor %}
+        {% else %}
+            <li class="list-group-item text-muted">Категорій ще немає. Додайте їх через панель адміністратора.</li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}

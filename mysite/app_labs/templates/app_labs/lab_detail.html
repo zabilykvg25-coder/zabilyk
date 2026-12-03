@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mt-3 mb-4">
+    <div class="mb-3">
+        <a href="{% url 'labs-list' %}" class="btn btn-outline-secondary btn-sm">← Назад до списку</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <span class="badge badge-info mb-2">{{ lab.get_status_display }}</span>
+            <h2 class="card-title">ЛР №{{ lab.number }}. {{ lab.title }}</h2>
+            <p class="text-muted mb-3">
+                <strong>Дисципліна:</strong> {{ lab.subject.title }}
+                {% if lab.subject.teacher %} • <strong>Викладач:</strong> {{ lab.subject.teacher }}{% endif %}
+            </p>
+
+            {% if lab.description %}
+                <p class="card-text">{{ lab.description|linebreaks }}</p>
+            {% else %}
+                <p class="text-muted">Опис лабораторної роботи поки не додано.</p>
+            {% endif %}
+
+            <hr>
+            <div class="row">
+                <div class="col-md-4"><strong>Оцінка:</strong> {{ lab.grade|default:"—" }}</div>
+                <div class="col-md-4"><strong>Створено:</strong> {{ lab.created_at|date:"d.m.Y H:i" }}</div>
+                <div class="col-md-4"><strong>Оновлено:</strong> {{ lab.updated_at|date:"d.m.Y H:i" }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

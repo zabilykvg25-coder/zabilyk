@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mt-3 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+        <h2>Трекер лабораторних робіт</h2>
+        <a href="/" class="btn btn-outline-secondary btn-sm">На головну</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between mb-1">
+                <span>Загальний прогрес виконання</span>
+                <strong>{{ completed_count }} з {{ total_count }} ({{ progress_percent }}%)</strong>
+            </div>
+            <div class="progress">
+                <div class="progress-bar bg-success" role="progressbar"
+                     aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100">
+                    {{ progress_percent }}%
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <strong>Дисципліни:</strong>
+        <a href="{% url 'labs-list' %}"
+           class="btn btn-sm {% if not current_subject %}btn-primary{% else %}btn-outline-primary{% endif %}">
+            Усі
+        </a>
+        {% for subj in subjects %}
+            <a href="{{ subj.get_absolute_url }}"
+               class="btn btn-sm {% if current_subject and current_subject.pk == subj.pk %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                {{ subj.title }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <div class="mb-4">
+        <strong>Статус:</strong>
+        <a href="?status="
+           class="btn btn-sm {% if not current_status %}btn-dark{% else %}btn-outline-dark{% endif %}">
+            Будь-який
+        </a>
+        {% for code, label in status_choices %}
+            <a href="?status={{ code }}"
+               class="btn btn-sm {% if current_status == code %}btn-dark{% else %}btn-outline-dark{% endif %}">
+                {{ label }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if labs %}
+        <div class="list-group">
+            {% for lab in labs %}
+                <a href="{{ lab.get_absolute_url }}" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">ЛР №{{ lab.number }}. {{ lab.title }}</h5>
+                            <small class="text-muted">
+                                {{ lab.subject.title }}
+                                {% if lab.grade %} • Оцінка: <strong>{{ lab.grade }}</strong>{% endif %}
+                            </small>
+                        </div>
+                        <span class="badge badge-info p-2">{{ lab.get_status_display }}</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-light border">За обраними фільтрами лабораторних робіт не знайдено.</div>
+    {% endif %}
+</div>
+{% endblock %}
